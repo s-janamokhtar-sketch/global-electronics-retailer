@@ -1,0 +1,17 @@
+Global Electronics Dashboard — quick start
+
+1. Open this folder in PyCharm:
+   global_electronics_retailer
+
+2. Open the PyCharm Terminal and install Flask once:
+   py -m pip install -r requirements.txt
+
+3. Start the app:
+   py app.py
+
+4. Keep the terminal window open, then open this address in your browser:
+   http://127.0.0.1:5000
+
+5. To stop the app, click the terminal and press Ctrl+C.
+
+The folder already contains retail.db and the original CSV data. SQLite is part of Python; it does not need a separate installation. The charts load amCharts 5 from its CDN, so the browser needs an internet connection.

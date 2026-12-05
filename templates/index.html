@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Electronics | Sales Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <div class="brand-copy">
+        <p class="eyebrow">GLOBAL ELECTRONICS</p>
+        <h1>Sales overview</h1>
+      </div>
+      <section class="filters" aria-label="Dashboard filters">
+        <label>Year<select id="yearFilter"><option value="all">All years</option></select></label>
+        <label>Store country<select id="countryFilter"><option value="all">All countries</option></select></label>
+        <label>Customer market<select id="marketCountryFilter"><option value="all">All customer countries</option></select></label>
+        <label>Sales channel<select id="channelFilter">
+          <option value="all">All channels</option>
+          <option value="store">In-store</option>
+          <option value="online">Online</option>
+        </select></label>
+        <label>Product category<select id="categoryFilter"><option value="all">All categories</option></select></label>
+        <button id="resetFilters" type="button">Reset filters</button>
+      </section>
+    </header>
+
+    <p id="status" class="status" role="status">Loading dashboard…</p>
+
+    <section class="kpis" aria-label="Sales summary">
+      <article class="kpi kpi-purple"><span>Total sales</span><strong id="revenueKpi">—</strong><small>Revenue in USD</small></article>
+      <article class="kpi kpi-blue"><span>Gross profit</span><strong id="profitKpi">—</strong><small>Revenue less product cost</small></article>
+      <article class="kpi kpi-cyan"><span>Orders</span><strong id="ordersKpi">—</strong><small>Unique orders</small></article>
+      <article class="kpi kpi-green"><span>Units sold</span><strong id="unitsKpi">—</strong><small>Total quantity</small></article>
+    </section>
+
+    <section class="chart-grid" aria-label="Sales charts">
+      <article class="panel panel-trend">
+        <div class="panel-heading">
+          <div><h2>Sales trend</h2><span>Month (x-axis) · Revenue or profit (USD, y-axis)</span></div>
+          <fieldset class="metric-toggle" aria-label="Sales trend measure">
+            <label><input type="radio" name="trendMetric" value="revenue" checked> Revenue</label>
+            <label><input type="radio" name="trendMetric" value="profit"> Profit</label>
+          </fieldset>
+        </div>
+        <div id="monthlyChart" class="chart chart-medium"></div>
+      </article>
+
+      <article class="panel panel-channels">
+        <div class="panel-heading"><div><h2>Sales channels</h2><span>Revenue share</span></div></div>
+        <div id="channelChart" class="chart chart-medium"></div>
+      </article>
+
+      <article class="panel panel-small">
+        <div class="panel-heading"><div><h2>Product categories</h2><span>Category (y-axis) · Revenue (USD, x-axis)</span></div></div>
+        <div id="categoryChart" class="chart chart-list"></div>
+      </article>
+
+      <article class="panel panel-small">
+        <div class="panel-heading"><div><h2>Store countries</h2><span>Country (y-axis) · Revenue (USD, x-axis)</span></div></div>
+        <div id="countryChart" class="chart chart-list"></div>
+      </article>
+
+      <article class="panel panel-small">
+        <div class="panel-heading"><div><h2>Revenue by year</h2><span>Year (x-axis) · Revenue (USD, y-axis) · Click to filter</span></div></div>
+        <div id="yearlyRevenueChart" class="chart chart-medium"></div>
+      </article>
+
+      <article class="panel panel-half">
+        <div class="panel-heading"><div><h2>Top 10 products</h2><span>Product (y-axis) · Revenue (USD, x-axis)</span></div></div>
+        <div id="productsChart" class="chart chart-products"></div>
+      </article>
+
+      <article class="panel panel-half">
+        <div class="panel-heading financial-heading">
+          <div><h2>Revenue vs profit by category</h2><span>Category (x-axis) · USD (y-axis) · Click a bar to filter</span></div>
+          <div class="series-legend" aria-label="Chart legend">
+            <span><i class="legend-revenue"></i>Revenue</span>
+            <span><i class="legend-profit"></i>Profit</span>
+          </div>
+        </div>
+        <div id="categoryFinancialsChart" class="chart chart-financials"></div>
+      </article>
+
+      <article class="panel panel-market-demand">
+        <div class="panel-heading">
+          <div><h2>Top Product Demand Breakdown by Top 5 Countries</h2><span>Customer country (y-axis) · Total revenue (USD, x-axis) · Color shows category</span></div>
+        </div>
+        <div id="marketDemandChart" class="chart chart-market-demand"></div>
+      </article>
+    </section>
+
+    <footer>Source: Maven Analytics · Global Electronics Retailer · Values in USD</footer>
+  </main>
+</body>
+</html>
